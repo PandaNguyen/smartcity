@@ -1,0 +1,30 @@
+# Ba Đình: Cát Linh – Giảng Võ – Nguyễn Thái Học (SPEC §4.1 Phase 1b, ADR-002).
+name: osm_badinh
+generator: netconvert
+inputs: [badinh.osm.xml]
+source:
+  provider: "OpenStreetMap via Overpass API (ODbL)"
+  bbox_swne: "21.026,105.822,21.034,105.836"
+  query: '[out:xml][timeout:90];(way[highway](21.026,105.822,21.034,105.836);>;);out body;'
+  downloaded_at: "2026-11-26"
+args:
+  - --osm-files=badinh.osm.xml
+  - --keep-edges.in-geo-boundary=105.822,21.026,105.836,21.034
+  - --keep-edges.by-type=highway.primary,highway.primary_link,highway.secondary,highway.secondary_link,highway.tertiary,highway.tertiary_link,highway.trunk,highway.trunk_link
+  - --keep-edges.by-vclass=passenger
+  - --keep-edges.components=1
+  - --remove-edges.isolated
+  - --geometry.remove
+  - --roundabouts.guess
+  - --ramps.guess
+  - --junctions.join
+  - --tls.guess-signals
+  - --tls.discard-simple
+  - --tls.join
+  - --tls.default-type=static
+  # 2 nút chỉ có 1 pha xanh (đèn qua đường giữa block) → bỏ TLS (ADR-002).
+  - --tls.unset=cluster_10114776485_92382899,cluster_2290010720_2290010722
+  - --osm.sidewalks=false
+  - --osm.crossings=false
+  - --no-turnarounds
+  - --output.street-names

@@ -1,0 +1,91 @@
+[project]
+name = "smartflow"
+version = "0.1.0"
+description = "Urban traffic Digital Twin: SUMO simulation + adaptive signal control + congestion prediction + VMS rerouting."
+requires-python = ">=3.11"
+dependencies = [
+    # traci/sumolib/libsumo phải cùng version với eclipse-sumo.
+    "eclipse-sumo==1.28.0",
+    "libsumo==1.28.0",
+    "sumolib==1.28.0",
+    "traci==1.28.0",
+    "polars>=2.2.0",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.4",
+    "structlog>=26.1.0",
+    "typer>=0.12",
+    "confluent-kafka>=2.16.2",
+    "psycopg[binary]>=3.3.9",
+    "xgboost>=3.0",
+    "scikit-learn>=1.5",
+    "fastapi[standard]>=0.115",
+]
+
+[project.scripts]
+smartflow = "smartflow.cli:app"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.11",
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smartflow"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = [".code-review-graph", "data"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+# RUF001-003: comment/docstring tiếng Việt dùng ký hiệu toán (×, −, ≥, →).
+# E501: độ dài dòng code do `ruff format` quản lý; comment/chuỗi dài được phép.
+ignore = ["RUF001", "RUF002", "RUF003", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+files = ["src", "tests"]
+mypy_path = "src"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+# §11.1: strict cho smartflow/control và smartflow/schemas.
+# `strict` chỉ đặt được ở global, nên liệt kê từng flag.
+[[tool.mypy.overrides]]
+module = ["smartflow.control", "smartflow.control.*", "smartflow.schemas", "smartflow.schemas.*"]
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_decorators = true
+warn_return_any = true
+no_implicit_reexport = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = ["sumo", "sumolib", "traci", "traci.*", "libsumo", "sklearn", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit", "tests/property"]
+addopts = "-ra --strict-markers --import-mode=importlib"
+markers = [
+    "integration: chạy SUMO thật (make test-int)",
+    "stack: cần Kafka + TimescaleDB + Flink đang chạy (Phase 2)",
+]

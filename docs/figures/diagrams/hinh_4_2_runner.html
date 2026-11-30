@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Các import của sim/runner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Dependency graph · chi tiết 1/6</p>
+    <h1>Hình 4.2b – Các import của sim/runner (21 cạnh)</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hinh_4_2_runner-title hinh_4_2_runner-desc">
+<title id="hinh_4_2_runner-title">Các import của sim/runner</title>
+<desc id="hinh_4_2_runner-desc">sim/runner import 10 module cùng gói sim, phase_manager và phase_table của control, metrics, producer, repository ở đầu module, và import lazy 5 module prediction cùng vms bên trong hàm.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+<rect x="256" y="48" width="440" height="600" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="268" y="52" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="272" y="61" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">SIM</text>
+<rect x="752" y="48" width="272" height="304" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="764" y="52" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="768" y="61" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">IMPORT Ở ĐẦU MODULE</text>
+<rect x="752" y="368" width="272" height="248" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="764" y="372" width="120" height="12" rx="2" fill="#f5f5f5"/><text x="768" y="381" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">IMPORT LAZY TRONG HÀM</text>
+<!-- frames -->
+<!-- arrows -->
+<path d="M 520,104 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,160 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,216 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,272 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,328 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,384 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,440 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,496 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,552 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,608 H 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,100 H 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,124 H 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,184 H 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,248 H 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,312 H 768" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 680,420 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 680,444 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 680,468 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 680,492 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 680,516 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 680,576 H 768" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<!-- labels -->
+<!-- nodes -->
+<rect x="272" y="80" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="80" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="108" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">signals</text>
+<rect x="272" y="136" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="136" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">observer</text>
+<rect x="272" y="192" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="192" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="220" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">live</text>
+<rect x="272" y="248" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="248" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="276" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">publisher</text>
+<rect x="272" y="304" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="304" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="332" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">demand</text>
+<rect x="272" y="360" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="360" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="388" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">programs</text>
+<rect x="272" y="416" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="416" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="444" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">netbuild</text>
+<rect x="272" y="472" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="472" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="500" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">vehicles</text>
+<rect x="272" y="528" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="528" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="556" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">incidents</text>
+<rect x="272" y="584" width="160" height="48" rx="6" fill="#f5f5f5"/><rect x="272" y="584" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="352" y="612" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sumo_env</text>
+<rect x="768" y="80" width="240" height="64" rx="6" fill="#f5f5f5"/><rect x="768" y="80" width="240" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="103" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">phase_manager</text><text x="778" y="127" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">phase_table</text><text x="998" y="98" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">control</text>
+<rect x="768" y="160" width="240" height="48" rx="6" fill="#f5f5f5"/><rect x="768" y="160" width="240" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="187" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">metrics</text><text x="998" y="178" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">eval</text>
+<rect x="768" y="224" width="240" height="48" rx="6" fill="#f5f5f5"/><rect x="768" y="224" width="240" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="251" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">producer</text><text x="998" y="242" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">messaging</text>
+<rect x="768" y="288" width="240" height="48" rx="6" fill="#f5f5f5"/><rect x="768" y="288" width="240" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="315" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">repository</text><text x="998" y="306" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">storage</text>
+<rect x="768" y="400" width="240" height="136" rx="6" fill="#f5f5f5"/><rect x="768" y="400" width="240" height="136" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="423" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">aggregate</text><text x="778" y="447" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">features</text><text x="778" y="471" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">model</text><text x="778" y="495" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">provider</text><text x="778" y="519" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">topology</text><text x="998" y="418" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">prediction</text>
+<rect x="768" y="552" width="240" height="48" rx="6" fill="#f5f5f5"/><rect x="768" y="552" width="240" height="48" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="778" y="579" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">vms</text><text x="998" y="570" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="end">vms</text>
+<rect x="520" y="80" width="160" height="552" rx="6" fill="#f5f5f5"/><rect x="520" y="80" width="160" height="552" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><rect x="528" y="88" width="28" height="12" rx="2" fill="transparent" stroke="rgba(191,69,32,0.50)" stroke-width="0.8"/><text x="542" y="97" fill="#bf4520" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HUB</text><text x="600" y="356" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">runner</text><text x="600" y="371" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sim/runner.py</text><text x="600" y="383" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">21 import</text>
+<!-- extras -->
+<!-- legend -->
+<line x1="40" y1="660" x2="1240" y2="660" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="676" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CHÚ GIẢI</text><rect x="40" y="692" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="60" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Module trung tâm</text><rect x="172" y="692" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="192" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Module cùng gói sim</text><rect x="320" y="692" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="340" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Gói ngoài · cổng = module đích</text><line x1="524" y1="697" x2="552" y2="697" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="560" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Import ở đầu module</text><line x1="688" y1="697" x2="716" y2="697" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/><text x="724" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Import lazy trong hàm</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# SPEC §9.2. Tạo bằng `smartflow kafka create-topics` (idempotent: chỉ tạo topic chưa có).
+replication_factor: 1
+topics:
+  sim.traffic.raw:              {partitions: 6, key: intersection_id}
+  sim.edge.raw:                 {partitions: 6, key: edge_id}
+  sim.signal.events:            {partitions: 3, key: tls_id}
+  sim.vms.advisories:           {partitions: 1, key: vms_id}
+  analytics.traffic.agg:        {partitions: 6, key: intersection_id}
+  analytics.traffic.prediction: {partitions: 6, key: intersection_id}
+  ops.sim.control:              {partitions: 1, key: run_id}
+  sim.vehicle.raw:              {partitions: 1, key: run_id}   # ADR-012 (ngoài §9.2): mẫu xe cho 3D

@@ -1,0 +1,135 @@
+# Sinh bởi simulation/tools/gen_osm_scenario.py (ADR-006): 13 edge nguồn,
+# 14 edge đích, 200 veh/h/làn tại k = 1, k = 0.8 không đổi.
+scenario_id: normal_osm
+network: osm_badinh
+start_clock: "2026-01-05T06:30:00+07:00"
+duration_s: 3600
+warmup_s: 900
+step_length_s: 1.0
+vehicle_mix: {car: 0.45, motorcycle: 0.40, bus: 0.05, truck: 0.10}
+demand:
+  profile:
+    - {t: 0, k: 0.8}
+    - {t: 3600, k: 0.8}
+  base_flows:
+    - {from_edge: "-1258541042#3", to_edge: "1204906467#0", vph: 19}
+    - {from_edge: "-1258541042#3", to_edge: "1484026048", vph: 28.6}
+    - {from_edge: "-1258541042#3", to_edge: "1571034517#1", vph: 19}
+    - {from_edge: "-1258541042#3", to_edge: "1572101926", vph: 28.6}
+    - {from_edge: "-1258541042#3", to_edge: "599094566#0", vph: 9.5}
+    - {from_edge: "-1258541042#3", to_edge: "706486126#0", vph: 9.5}
+    - {from_edge: "-1258541042#3", to_edge: "707349216#0", vph: 9.5}
+    - {from_edge: "-1258541042#3", to_edge: "708514873", vph: 28.6}
+    - {from_edge: "-1258541042#3", to_edge: "711497990", vph: 19}
+    - {from_edge: "-1258541042#3", to_edge: "967878666#0", vph: 28.6}
+    - {from_edge: "-1564344698", to_edge: "1204906467#0", vph: 63.2}
+    - {from_edge: "-1564344698", to_edge: "1571034517#1", vph: 63.2}
+    - {from_edge: "-1564344698", to_edge: "1572101926", vph: 94.7}
+    - {from_edge: "-1564344698", to_edge: "1572149136#2", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "599094566#0", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "706486126#0", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "707349216#0", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "708514873", vph: 94.7}
+    - {from_edge: "-1564344698", to_edge: "711497990", vph: 63.2}
+    - {from_edge: "-1564344698", to_edge: "967878666#0", vph: 94.7}
+    - {from_edge: "-599094566#2", to_edge: "1204906467#0", vph: 19}
+    - {from_edge: "-599094566#2", to_edge: "1484026048", vph: 28.6}
+    - {from_edge: "-599094566#2", to_edge: "1571034517#1", vph: 19}
+    - {from_edge: "-599094566#2", to_edge: "1572101926", vph: 28.6}
+    - {from_edge: "-599094566#2", to_edge: "1572149136#2", vph: 9.5}
+    - {from_edge: "-599094566#2", to_edge: "706486126#0", vph: 9.5}
+    - {from_edge: "-599094566#2", to_edge: "707349216#0", vph: 9.5}
+    - {from_edge: "-599094566#2", to_edge: "708514873", vph: 28.6}
+    - {from_edge: "-599094566#2", to_edge: "711497990", vph: 19}
+    - {from_edge: "-599094566#2", to_edge: "967878666#0", vph: 28.6}
+    - {from_edge: "-706486126#19", to_edge: "1204906467#0", vph: 19}
+    - {from_edge: "-706486126#19", to_edge: "1484026048", vph: 28.6}
+    - {from_edge: "-706486126#19", to_edge: "1571034517#1", vph: 19}
+    - {from_edge: "-706486126#19", to_edge: "1572101926", vph: 28.6}
+    - {from_edge: "-706486126#19", to_edge: "1572149136#2", vph: 9.5}
+    - {from_edge: "-706486126#19", to_edge: "599094566#0", vph: 9.5}
+    - {from_edge: "-706486126#19", to_edge: "707349216#0", vph: 9.5}
+    - {from_edge: "-706486126#19", to_edge: "708514873", vph: 28.6}
+    - {from_edge: "-706486126#19", to_edge: "711497990", vph: 19}
+    - {from_edge: "-706486126#19", to_edge: "967878666#0", vph: 28.6}
+    - {from_edge: "1203849313", to_edge: "-9964440", vph: 17.4}
+    - {from_edge: "1203849313", to_edge: "1204906467#0", vph: 34.8}
+    - {from_edge: "1203849313", to_edge: "1484026048", vph: 52.2}
+    - {from_edge: "1203849313", to_edge: "1571034517#1", vph: 34.8}
+    - {from_edge: "1203849313", to_edge: "1572101926", vph: 52.2}
+    - {from_edge: "1203849313", to_edge: "1572149136#2", vph: 17.4}
+    - {from_edge: "1203849313", to_edge: "599094566#0", vph: 17.4}
+    - {from_edge: "1203849313", to_edge: "706486126#0", vph: 17.4}
+    - {from_edge: "1203849313", to_edge: "707349216#0", vph: 17.4}
+    - {from_edge: "1203849313", to_edge: "708514873", vph: 52.2}
+    - {from_edge: "1203849313", to_edge: "711497990", vph: 34.8}
+    - {from_edge: "1203849313", to_edge: "967878666#0", vph: 52.2}
+    - {from_edge: "1571034508#0", to_edge: "1204906467#0", vph: 36.4}
+    - {from_edge: "1571034508#0", to_edge: "1484026048", vph: 54.5}
+    - {from_edge: "1571034508#0", to_edge: "1571034517#1", vph: 36.4}
+    - {from_edge: "1571034508#0", to_edge: "1572101926", vph: 54.5}
+    - {from_edge: "1571034508#0", to_edge: "1572149136#2", vph: 18.2}
+    - {from_edge: "1571034508#0", to_edge: "599094566#0", vph: 18.2}
+    - {from_edge: "1571034508#0", to_edge: "706486126#0", vph: 18.2}
+    - {from_edge: "1571034508#0", to_edge: "707349216#0", vph: 18.2}
+    - {from_edge: "1571034508#0", to_edge: "708514873", vph: 54.5}
+    - {from_edge: "1571034508#0", to_edge: "711497990", vph: 36.4}
+    - {from_edge: "1571034508#0", to_edge: "967878666#0", vph: 54.5}
+    - {from_edge: "704479486#0", to_edge: "1204906467#0", vph: 36.4}
+    - {from_edge: "704479486#0", to_edge: "1484026048", vph: 54.5}
+    - {from_edge: "704479486#0", to_edge: "1571034517#1", vph: 36.4}
+    - {from_edge: "704479486#0", to_edge: "1572101926", vph: 54.5}
+    - {from_edge: "704479486#0", to_edge: "1572149136#2", vph: 18.2}
+    - {from_edge: "704479486#0", to_edge: "599094566#0", vph: 18.2}
+    - {from_edge: "704479486#0", to_edge: "706486126#0", vph: 18.2}
+    - {from_edge: "704479486#0", to_edge: "707349216#0", vph: 18.2}
+    - {from_edge: "704479486#0", to_edge: "708514873", vph: 54.5}
+    - {from_edge: "704479486#0", to_edge: "711497990", vph: 36.4}
+    - {from_edge: "704479486#0", to_edge: "967878666#0", vph: 54.5}
+    - {from_edge: "711708477#0", to_edge: "1204906467#0", vph: 90.9}
+    - {from_edge: "711708477#0", to_edge: "1484026048", vph: 136.4}
+    - {from_edge: "711708477#0", to_edge: "1571034517#1", vph: 90.9}
+    - {from_edge: "711708477#0", to_edge: "1572101926", vph: 136.4}
+    - {from_edge: "711708477#0", to_edge: "1572149136#2", vph: 45.5}
+    - {from_edge: "711708477#0", to_edge: "599094566#0", vph: 45.5}
+    - {from_edge: "711708477#0", to_edge: "706486126#0", vph: 45.5}
+    - {from_edge: "711708477#0", to_edge: "707349216#0", vph: 45.5}
+    - {from_edge: "711708477#0", to_edge: "708514873", vph: 136.4}
+    - {from_edge: "711708477#0", to_edge: "711497990", vph: 90.9}
+    - {from_edge: "711708477#0", to_edge: "967878666#0", vph: 136.4}
+    - {from_edge: "954812793#0", to_edge: "1204906467#0", vph: 54.5}
+    - {from_edge: "954812793#0", to_edge: "1484026048", vph: 81.8}
+    - {from_edge: "954812793#0", to_edge: "1571034517#1", vph: 54.5}
+    - {from_edge: "954812793#0", to_edge: "1572101926", vph: 81.8}
+    - {from_edge: "954812793#0", to_edge: "1572149136#2", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "599094566#0", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "706486126#0", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "707349216#0", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "708514873", vph: 81.8}
+    - {from_edge: "954812793#0", to_edge: "711497990", vph: 54.5}
+    - {from_edge: "954812793#0", to_edge: "967878666#0", vph: 81.8}
+    - {from_edge: "967878665#0", to_edge: "1204906467#0", vph: 54.5}
+    - {from_edge: "967878665#0", to_edge: "1484026048", vph: 81.8}
+    - {from_edge: "967878665#0", to_edge: "1571034517#1", vph: 54.5}
+    - {from_edge: "967878665#0", to_edge: "1572101926", vph: 81.8}
+    - {from_edge: "967878665#0", to_edge: "1572149136#2", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "599094566#0", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "706486126#0", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "707349216#0", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "708514873", vph: 81.8}
+    - {from_edge: "967878665#0", to_edge: "711497990", vph: 54.5}
+    - {from_edge: "967878665#0", to_edge: "967878666#0", vph: 81.8}
+    - {from_edge: "9964440", to_edge: "1204906467#0", vph: 18.2}
+    - {from_edge: "9964440", to_edge: "1484026048", vph: 27.3}
+    - {from_edge: "9964440", to_edge: "1571034517#1", vph: 18.2}
+    - {from_edge: "9964440", to_edge: "1572101926", vph: 27.3}
+    - {from_edge: "9964440", to_edge: "1572149136#2", vph: 9.1}
+    - {from_edge: "9964440", to_edge: "599094566#0", vph: 9.1}
+    - {from_edge: "9964440", to_edge: "706486126#0", vph: 9.1}
+    - {from_edge: "9964440", to_edge: "707349216#0", vph: 9.1}
+    - {from_edge: "9964440", to_edge: "708514873", vph: 27.3}
+    - {from_edge: "9964440", to_edge: "711497990", vph: 18.2}
+    - {from_edge: "9964440", to_edge: "967878666#0", vph: 27.3}
+incidents: []
+vms: []
+seeds: [1, 2, 3, 4, 5]

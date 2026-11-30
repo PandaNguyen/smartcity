@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phụ thuộc của eval và api</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Dependency graph · chi tiết 6/6</p>
+    <h1>Hình 4.2g – Phụ thuộc của eval và api (14 cạnh)</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hinh_4_2_eval_api-title hinh_4_2_eval_api-desc">
+<title id="hinh_4_2_eval_api-title">Phụ thuộc của eval và api</title>
+<desc id="hinh_4_2_eval_api-desc">eval/batch chạy sim/runner rồi lập báo cáo qua report và stats; api/app điều phối live, runs, queries và dùng messaging, sim, storage.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+<rect x="200" y="96" width="304" height="352" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="212" y="100" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="216" y="109" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">EVAL</text>
+<rect x="632" y="96" width="464" height="224" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="644" y="100" width="24" height="12" rx="2" fill="#f5f5f5"/><text x="648" y="109" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">API</text>
+<!-- frames -->
+<!-- arrows -->
+<path d="M 272,176 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 272,304 V 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 328,144 H 560 Q 568,144 568,152 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 328,160 H 528 Q 536,160 536,168 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 808,140 H 712 Q 704,140 704,148 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 808,152 H 784 Q 776,152 776,160 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 808,164 H 800 Q 792,164 792,172 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 864,176 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 920,152 H 1016 Q 1024,152 1024,160 V 256" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 920,164 H 936 Q 944,164 944,172 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 704,304 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 824,304 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 904,304 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 1024,304 V 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<!-- labels -->
+<!-- nodes -->
+<rect x="216" y="128" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="216" y="128" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="272" y="156" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">batch</text>
+<rect x="216" y="256" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="216" y="256" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="272" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">report</text>
+<rect x="216" y="384" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="216" y="384" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="272" y="412" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stats</text>
+<rect x="376" y="256" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="376" y="256" width="112" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="432" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">metrics</text>
+<rect x="808" y="128" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="808" y="128" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="864" y="156" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">app</text>
+<rect x="648" y="256" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="648" y="256" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="704" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">runs</text>
+<rect x="808" y="256" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="808" y="256" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="864" y="278" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">live</text><text x="864" y="293" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">api/live.py</text>
+<rect x="968" y="256" width="112" height="48" rx="6" fill="#f5f5f5"/><rect x="968" y="256" width="112" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="1024" y="284" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">queries</text>
+<rect x="504" y="528" width="352" height="56" rx="6" fill="#f5f5f5"/><rect x="504" y="528" width="352" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="680" y="574" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sim</text><text x="536" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">scenario</text><text x="568" y="554" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">runner</text><text x="704" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">runner</text><text x="776" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">geo</text><text x="792" y="554" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">scenario</text><text x="824" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">observer</text>
+<rect x="872" y="528" width="104" height="56" rx="6" fill="#f5f5f5"/><rect x="872" y="528" width="104" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="924" y="574" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">messaging</text><text x="904" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">topics</text><text x="944" y="554" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">producer</text>
+<rect x="992" y="528" width="96" height="56" rx="6" fill="#f5f5f5"/><rect x="992" y="528" width="96" height="56" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="1040" y="574" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">storage</text><text x="1024" y="542" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">repository</text>
+<!-- extras -->
+<!-- legend -->
+<line x1="40" y1="660" x2="1240" y2="660" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="676" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CHÚ GIẢI</text><rect x="40" y="692" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="60" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Module</text><rect x="120" y="692" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="140" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Không có cạnh trong hình</text><rect x="292" y="692" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="312" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Gói ngoài · cổng = module đích</text><line x1="496" y1="697" x2="524" y2="697" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="532" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Import ở đầu module</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

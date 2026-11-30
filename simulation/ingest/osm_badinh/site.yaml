@@ -1,0 +1,21 @@
+# Site dữ liệu thật cho mạng osm_badinh (ADR-014).
+# Binding camera là VÍ DỤ: camera_id giả định, chưa có hệ thống camera thật nào được gắn.
+# Khi có camera thật: đổi camera_id theo hệ thống đếm, giữ intersection_id = tls_id và
+# approach = incoming edge id trong mạng SUMO (`smartflow ingest --dry-run` kiểm tra id).
+
+site: badinh
+network: osm_badinh
+
+cameras:
+  cam_lt_01:  {intersection_id: GS_104834753, approach: "-1570975102"}   # Phố Lê Trực
+  cam_thd_01: {intersection_id: GS_104834753, approach: "1565684314"}    # Phố Trịnh Hoài Đức
+  cam_nth_01: {intersection_id: GS_104834753, approach: "1572345494"}    # Phố Nguyễn Thái Học
+  cam_cl_02:  {intersection_id: GS_cluster_1314209697_1497544849_81804025, approach: "1565684311"}    # Phố Cát Linh
+  cam_tdt_01: {intersection_id: GS_cluster_1314209697_1497544849_81804025, approach: "1571004274"}    # Phố Tôn Đức Thắng
+  cam_tdt_02: {intersection_id: GS_cluster_1314209697_1497544849_81804025, approach: "1571034520#1"}  # Phố Tôn Đức Thắng
+  cam_qtg_01: {intersection_id: GS_cluster_1314209697_1497544849_81804025, approach: "37933540#0"}    # Phố Quốc Tử Giám
+
+gps:
+  window_s: 60              # gộp điểm probe theo cửa sổ 60 s
+  max_match_m: 20           # điểm cách mọi edge > 20 m → bỏ (đếm gps_unmatched)
+  heading_tolerance_deg: 60 # lệch hướng > 60° so với edge → không khớp edge đó

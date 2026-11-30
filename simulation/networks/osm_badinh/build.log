@@ -1,0 +1,32 @@
+built_at: 2026-11-26T07:22:59.849724+00:00
+sumo: Eclipse SUMO sumo 1.28.0
+input_hash: bf86d53419a050afeee01baf0814267944b78f6b97165dd19cc5100756fccb92
+command: D:\SmartCity\.venv\Lib\site-packages\sumo\bin\netconvert.exe --osm-files=badinh.osm.xml --keep-edges.in-geo-boundary=105.822,21.026,105.836,21.034 --keep-edges.by-type=highway.primary,highway.primary_link,highway.secondary,highway.secondary_link,highway.tertiary,highway.tertiary_link,highway.trunk,highway.trunk_link --keep-edges.by-vclass=passenger --keep-edges.components=1 --remove-edges.isolated --geometry.remove --roundabouts.guess --ramps.guess --junctions.join --tls.guess-signals --tls.discard-simple --tls.join --tls.default-type=static --tls.unset=cluster_10114776485_92382899,cluster_2290010720_2290010722 --osm.sidewalks=false --osm.crossings=false --no-turnarounds --output.street-names --output-file osm_badinh.net.xml
+inputs: ['badinh.osm.xml']
+source: {'provider': 'OpenStreetMap via Overpass API (ODbL)', 'bbox_swne': '21.026,105.822,21.034,105.836', 'query': '[out:xml][timeout:90];(way[highway](21.026,105.822,21.034,105.836);>;);out body;', 'downloaded_at': '2026-11-26'}
+fake_projection: None
+tls: 6
+detectors: 123
+generator_output_lines: 22
+  Success.
+  Warning: Unknown lane use specifier '' ignored for way '707354680'
+  Warning: Unknown lane use specifier '' ignored for way '707354680'
+  Warning: Unknown lane use specifier '' ignored for way '711379959'
+  Warning: Unknown lane use specifier '' ignored for way '711379959'
+  Warning: Unknown lane use specifier '' ignored for way '711379961'
+  Warning: Discarding unknown compound 'bus' in type 'bus|highway.service' (first occurrence for edge '711404518').
+  Warning: Removed a road without junctions: -703403026#1,-703403026#0,-1564344734,-1564344733#2,-1564344733#1,-1564344733#0.
+  Warning: Removed a road without junctions: 1564344733#0,1564344733#1,1564344733#2,1564344734,703403026#0,703403026#1.
+  Warning: Not joining junctions 14322777737,14322777738 (only 1 edge within and no cross-traffic).
+  Warning: Not joining junctions 106107923,92383657 (only 1 edge within and no cross-traffic).
+  Warning: Not joining junctions 12215533506,12215533507 (only 1 edge within and no cross-traffic).
+  Warning: Not joining junctions 4097208090,6605869472 (parallel outgoing 1564344710,1570975098).
+  Warning: Not joining junctions 2049252579,2049252589 (only 1 edge within and no cross-traffic).
+  Warning: The traffic light '6638637521' does not control any links; it will not be build.
+  Warning: Could not build program '0' for traffic light '6638637521'
+  Warning: Speed of straight connection '1572102440#4_0->1572101926_0' reduced by 9.42 due to turning radius of 9.55 (length=4.27, angle=42.95).
+  Warning: Speed of straight connection '1572102440#4_1->1572101926_1' reduced by 7.72 due to turning radius of 14.55 (length=6.71, angle=42.95).
+  Warning: Speed of straight connection '1572102440#4_1->1572101926_2' reduced by 6.58 due to turning radius of 18.52 (length=8.64, angle=42.95).
+  Warning: Speed of straight connection '571026093#0_0->707349216#0_0' reduced by 5.14 due to turning radius of 37.23 (length=9.49, angle=29.93).
+  Warning: 6 total messages of type: Not joining junctions % (%).
+  Warning: 20 total messages of type: Unknown lane use specifier '%' ignored for way '%'

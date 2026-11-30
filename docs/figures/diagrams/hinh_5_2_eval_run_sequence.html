@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuần tự một run ở chế độ eval</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · chế độ eval</p>
+    <h1>Hình 5.2 – Sơ đồ tuần tự của một run ở chế độ eval</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 1296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hinh_5_2_eval_run_sequence-title hinh_5_2_eval_run_sequence-desc">
+<title id="hinh_5_2_eval_run_sequence-title">Tuần tự một run ở chế độ eval</title>
+<desc id="hinh_5_2_eval_run_sequence-desc">Một run eval: runner chuẩn bị mạng và route, khởi động SUMO, rồi mỗi bước quan sát, chọn pha qua SignalSwitcher, MaxPressureController và PhaseManager, ghi đèn, tiến một bước mô phỏng và cuối cùng ghi kết quả vào thư mục run.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+<line x1="128" y1="104" x2="128" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="260" y1="104" x2="260" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="392" y1="104" x2="392" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="524" y1="104" x2="524" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="656" y1="104" x2="656" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="788" y1="104" x2="788" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="920" y1="104" x2="920" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1052" y1="104" x2="1052" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1184" y1="104" x2="1184" y2="1196" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<!-- frames -->
+<rect x="768" y="628" width="212" height="108" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><rect x="768" y="628" width="36" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><text x="786" y="640" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">ALT</text>
+<text x="780" y="655" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[maxpressure và đúng decision tick]</text>
+<rect x="232" y="420" width="848" height="540" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><rect x="232" y="420" width="40" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><text x="252" y="432" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+<text x="244" y="447" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[mỗi step k trong n_steps]</text>
+<!-- arrows -->
+<path d="M 128,168 H 260" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,268 H 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 392,336 H 260" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 260,372 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,408 H 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,492 H 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 656,528 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 656,564 H 260" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 260,616 H 788" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 788,684 H 920" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 920,720 H 788" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 788,788 H 1052" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 1052,840 H 788" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 788,908 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,944 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,1124 H 1184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,1176 H 128" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<!-- labels -->
+<rect x="144" y="148" width="100" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="157" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SEED, MODE=EVAL)</text>
+<rect x="134" y="132" width="120" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="141" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN(CFG, CONTROLLER,</text>
+<rect x="282" y="248" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="257" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WRITE_ACTUATED</text>
+<rect x="280" y="232" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="241" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WRITE_WEBSTER |</text>
+<rect x="290" y="216" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="225" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">(DUAROUTER)</text>
+<rect x="288" y="200" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="209" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BUILD_ROUTES</text>
+<rect x="284" y="184" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="193" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BUILD_NETWORK</text>
+<rect x="296" y="316" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="325" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">*.ADD.XML</text>
+<rect x="280" y="300" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="309" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ROUTES.ROU.XML,</text>
+<rect x="298" y="284" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="293" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NET.XML,</text>
+<rect x="280" y="352" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="361" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONN.START(CMD)</text>
+<rect x="422" y="388" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="397" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SUBSCRIBE()</text>
+<rect x="402" y="472" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="481" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OBSERVE(T, SIGNAL)</text>
+<rect x="430" y="456" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="465" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UPDATE()</text>
+<rect x="546" y="508" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="517" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ĐỌC E1/E2/LANE</text>
+<rect x="426" y="544" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="553" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">NETWORKOBS</text>
+<rect x="416" y="596" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="605" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PHASE_DEMAND)</text>
+<rect x="402" y="580" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="589" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STEP(T, OBS, TICK,</text>
+<rect x="818" y="664" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="673" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DECIDE(OBS)</text>
+<rect x="798" y="700" width="112" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="709" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LIST[PHASEREQUEST]</text>
+<rect x="830" y="768" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="777" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DEMAND)</text>
+<rect x="804" y="752" width="100" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="761" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STEP(T, REQUEST,</text>
+<rect x="802" y="820" width="104" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="829" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LIST[SIGNALEVENT]</text>
+<rect x="812" y="804" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="854" y="813" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SIGNALSTATUS,</text>
+<rect x="548" y="888" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="897" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KHI STATE ĐỔI</text>
+<rect x="558" y="872" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="881" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GREENSTATE</text>
+<rect x="548" y="856" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="865" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SETREDYELLOW-</text>
+<rect x="276" y="924" width="100" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="933" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SIMULATIONSTEP()</text>
+<rect x="694" y="1104" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1113" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN.JSON</text>
+<rect x="680" y="1088" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1097" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">METRICS.JSON,</text>
+<rect x="680" y="1072" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1081" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TRIPINFO.XML,</text>
+<rect x="686" y="1056" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1065" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">(.PARQUET),</text>
+<rect x="664" y="1040" width="116" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1049" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OBS + SIGNAL_EVENTS</text>
+<rect x="144" y="1156" width="100" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="1165" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SHA256, METRICS)</text>
+<rect x="136" y="1140" width="116" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="1149" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUNRESULT (RUN_DIR,</text>
+<!-- nodes -->
+<rect x="76" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="76" y="40" width="104" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="128" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">CLI / eval</text><text x="128" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run_cmd · _one</text>
+<rect x="208" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="208" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="260" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sim.runner</text><text x="260" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">run()</text>
+<rect x="340" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="340" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="392" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">netbuild</text><text x="392" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">demand,programs</text>
+<rect x="472" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="472" y="40" width="104" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="524" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SUMO</text><text x="524" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">libsumo</text>
+<rect x="604" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="604" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="656" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Observer</text>
+<rect x="736" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="736" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="788" y="69" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Signal</text><text x="788" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Switcher</text>
+<rect x="868" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="868" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="920" y="69" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">MaxPressure</text><text x="920" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Controller</text>
+<rect x="1000" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="1000" y="40" width="104" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="1052" y="69" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Phase</text><text x="1052" y="83" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Manager</text>
+<rect x="1132" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="1132" y="40" width="104" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="1184" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Thư mục run</text><text x="1184" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">data/runs/id</text>
+<!-- extras -->
+<text x="40" y="171" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">01</text>
+<text x="40" y="271" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">02</text>
+<text x="40" y="339" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">03</text>
+<text x="40" y="375" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">04</text>
+<text x="40" y="411" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">05</text>
+<text x="40" y="495" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">06</text>
+<text x="40" y="531" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">07</text>
+<text x="40" y="567" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">08</text>
+<text x="40" y="619" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">09</text>
+<text x="40" y="687" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">10</text>
+<text x="40" y="723" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">11</text>
+<text x="40" y="791" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">12</text>
+<text x="40" y="843" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">13</text>
+<text x="40" y="911" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">14</text>
+<text x="40" y="947" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">15</text>
+<rect x="476" y="976" width="360" height="44" rx="4" fill="#f5f5f5"/><rect x="476" y="976" width="360" height="44" rx="4" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="0.8" stroke-dasharray="4,3"/><text x="486" y="989" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">GHI CHÚ</text>
+<text x="656" y="1004" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">fixed, webster, actuated là program SUMO:</text>
+<text x="656" y="1018" fill="#4f5d75" font-size="10" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">SW.managers rỗng nên SW.step không ghi đèn</text>
+<text x="40" y="1127" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">16</text>
+<text x="40" y="1179" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">17</text>
+<!-- legend -->
+<line x1="40" y1="1236" x2="1240" y2="1236" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="1252" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CHÚ GIẢI</text><line x1="40" y1="1273" x2="68" y2="1273" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="76" y="1276" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Gọi (call)</text><line x1="156" y1="1273" x2="184" y2="1273" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/><text x="192" y="1276" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Trả về (return)</text><line x1="300" y1="1273" x2="328" y2="1273" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/><text x="336" y="1276" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Kết quả cuối (RunResult)</text><rect x="488" y="1268" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="508" y="1276" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Lớp an toàn duy nhất ghi đèn</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

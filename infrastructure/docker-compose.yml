@@ -1,0 +1,105 @@
+﻿# SmartFlow stack (SPEC §11.1). Cổng host lệch khỏi mặc định để không đụng stack khác trên máy dev (ADR-007).
+#   make up            → profile core: kafka + timescaledb
+#   make stream-up     → profile stream: flink jobmanager + taskmanager
+#   job Flink SQL: mỗi lần publish tự submit 1 job (ADR-008), file sinh vào infrastructure/flink/jobs/
+name: smartflow
+
+services:
+  kafka:
+    profiles: [core]
+    image: apache/kafka:3.9.2
+    hostname: kafka
+    ports:
+      - "19092:19092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:19092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:19092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+
+  timescaledb:
+    profiles: [core]
+    image: timescale/timescaledb:2.31.2-pg16
+    ports:
+      - "15432:5432"
+    environment:
+      POSTGRES_USER: smartflow
+      POSTGRES_PASSWORD: smartflow
+      POSTGRES_DB: smartflow
+      TZ: UTC
+      PGTZ: UTC
+    volumes:
+      - timescale-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U smartflow -d smartflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  flink-jobmanager:
+    profiles: [stream]
+    build: ./flink
+    image: smartflow-flink:1.19.3
+    command: jobmanager
+    ports:
+      - "18081:8081"
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        rest.address: flink-jobmanager
+        state.checkpoints.dir: file:///flink-checkpoints
+        jobmanager.memory.process.size: 1024m
+        table.local-time-zone: UTC
+    volumes:
+      - flink-ckpt:/flink-checkpoints
+
+  flink-taskmanager:
+    profiles: [stream]
+    image: smartflow-flink:1.19.3
+    command: taskmanager
+    depends_on: [flink-jobmanager]
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 4
+        taskmanager.memory.process.size: 2048m
+        state.checkpoints.dir: file:///flink-checkpoints
+    volumes:
+      - flink-ckpt:/flink-checkpoints
+
+  flink-sql:
+    # One-shot: submit 1 job rồi thoát (job tiếp tục chạy trên cluster). Mỗi run một job (ADR-008):
+    #   docker compose ... --profile submit run --rm flink-sql -f /opt/smartflow/jobs/<run_id>.sql
+    profiles: [submit]
+    image: smartflow-flink:1.19.3
+    # Qua /docker-entrypoint.sh để FLINK_PROPERTIES được ghi vào config.yaml trước khi chạy sql-client.
+    entrypoint: ["/docker-entrypoint.sh", "/opt/flink/bin/sql-client.sh"]
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        rest.address: flink-jobmanager
+        rest.port: 8081
+    volumes:
+      - ./flink/jobs:/opt/smartflow/jobs:ro
+
+volumes:
+  kafka-data:
+  timescale-data:
+  flink-ckpt:

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuần tự một run live khởi chạy từ giao diện</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · chế độ live</p>
+    <h1>Hình 6.2 – Sơ đồ tuần tự của một run live khởi chạy từ giao diện</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 1432" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hinh_6_2_live_run_sequence-title hinh_6_2_live_run_sequence-desc">
+<title id="hinh_6_2_live_run_sequence-title">Tuần tự một run live khởi chạy từ giao diện</title>
+<desc id="hinh_6_2_live_run_sequence-desc">Người vận hành khởi chạy run live từ giao diện: API kiểm tra kịch bản, RunManager tạo tiến trình smartflow run, tiến trình submit job Flink rồi chạy runner publish telemetry lên Kafka; LiveHub tiêu thụ Kafka và API đẩy snapshot qua WebSocket mỗi giây; cuối run job Flink được drain.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+<line x1="128" y1="104" x2="128" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="260" y1="104" x2="260" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="392" y1="104" x2="392" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="524" y1="104" x2="524" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="656" y1="104" x2="656" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="788" y1="104" x2="788" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="920" y1="104" x2="920" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1052" y1="104" x2="1052" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<line x1="1184" y1="104" x2="1184" y2="1332" stroke="rgba(45,49,66,0.22)" stroke-width="1" stroke-dasharray="3,3"/>
+<!-- frames -->
+<rect x="892" y="704" width="188" height="120" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><rect x="892" y="704" width="40" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><text x="912" y="716" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+<text x="904" y="731" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[mỗi step]</text>
+<rect x="232" y="996" width="188" height="72" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><rect x="232" y="996" width="40" height="16" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.22)" stroke-width="1"/><text x="252" y="1008" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">LOOP</text>
+<text x="244" y="1023" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">[mỗi 1 giây]</text>
+<!-- arrows -->
+<path d="M 128,168 H 260" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,204 H 392" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<path d="M 392,224 H 416 Q 424,224 424,232 V 264 Q 424,272 416,272 H 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 392,344 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 524,364 H 548 Q 556,364 556,372 V 420 Q 556,428 548,428 H 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 524,516 H 656" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 392,552 H 260" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 656,604 H 788" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 788,640 H 656" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 656,692 H 920" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 920,808 H 1052" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 1052,860 H 1184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 1184,880 H 1160 Q 1152,880 1152,888 V 920 Q 1152,928 1160,928 H 1184" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 260,984 H 392" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<path d="M 392,1052 H 260" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 260,1152 H 392" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+<path d="M 392,1172 H 416 Q 424,1172 424,1180 V 1196 Q 424,1204 416,1204 H 392" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 920,1244 H 656" fill="none" stroke="#4f5d75" stroke-width="1.0" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 656,1312 H 788" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<!-- labels -->
+<rect x="148" y="148" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="157" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONTROLLER, RTF</text>
+<rect x="150" y="132" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="194" y="141" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CHỌN SCENARIO,</text>
+<rect x="294" y="184" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="193" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">POST /RUNS</text>
+<rect x="432" y="220" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="436" y="229" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">LOAD_SCENARIO</text>
+<rect x="432" y="236" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="436" y="245" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">ĐỂ VALIDATE,</text>
+<rect x="432" y="252" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="436" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">LỖI THÌ 422</text>
+<rect x="442" y="324" width="32" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="333" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RTF)</text>
+<rect x="406" y="308" width="104" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="317" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONTROLLER, SEED,</text>
+<rect x="412" y="292" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="458" y="301" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">START(SCENARIO,</text>
+<rect x="564" y="360" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="568" y="369" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">ENSURE_</text>
+<rect x="564" y="376" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="568" y="385" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">PREDICTION_</text>
+<rect x="564" y="392" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="568" y="401" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">SERVICE NẾU</text>
+<rect x="564" y="408" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="568" y="417" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">ĐÃ CÓ MODEL</text>
+<rect x="562" y="496" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="505" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">--RUN-ID</text>
+<rect x="554" y="480" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="489" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">--MODE LIVE</text>
+<rect x="548" y="464" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="473" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SMARTFLOW RUN</text>
+<rect x="558" y="448" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="590" y="457" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SUBPROCESS</text>
+<rect x="294" y="532" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="541" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">201 RUN_ID</text>
+<rect x="680" y="584" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="593" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">START_RUN_JOB</text>
+<rect x="676" y="568" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="577" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STREAM_SESSION,</text>
+<rect x="670" y="620" width="104" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="629" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">JOB FLINK RUNNING</text>
+<rect x="680" y="672" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="681" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PUBLISH=TRUE)</text>
+<rect x="678" y="656" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="665" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN(MODE=LIVE,</text>
+<rect x="942" y="788" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="986" y="797" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">VEHICLE_SAMPLE</text>
+<rect x="954" y="772" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="986" y="781" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TLS_STATE,</text>
+<rect x="926" y="756" width="120" height="12" rx="2" fill="#f5f5f5"/><text x="986" y="765" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">HEARTBEAT, EDGE_OBS,</text>
+<rect x="944" y="740" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="986" y="749" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">TRAFFIC_OBS +</text>
+<rect x="1072" y="840" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="1118" y="849" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CONSUME 6 TOPIC</text>
+<rect x="1080" y="876" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="1084" y="885" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">LIVESTATE</text>
+<rect x="1080" y="892" width="48" height="12" rx="2" fill="#f5f5f5"/><text x="1084" y="901" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">.HANDLE</text>
+<rect x="1080" y="908" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="1084" y="917" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">(ENVELOPE)</text>
+<rect x="304" y="964" width="44" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="973" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RUN_ID</text>
+<rect x="288" y="948" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="957" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WS /WS/RUNS/</text>
+<rect x="284" y="1032" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="1041" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SNAPSHOT JSON</text>
+<rect x="282" y="1132" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="1141" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/VMS, /COMPARE</text>
+<rect x="284" y="1116" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="1125" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">/PREDICTIONS,</text>
+<rect x="298" y="1100" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="1109" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">METRICS,</text>
+<rect x="284" y="1084" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="326" y="1093" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">GET /RUNS/ID/</text>
+<rect x="432" y="1168" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="436" y="1177" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">QUERIES ĐỌC</text>
+<rect x="432" y="1184" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="436" y="1193" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">TIMESCALEDB</text>
+<rect x="684" y="1224" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1233" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KẾT THÚC RUN</text>
+<rect x="678" y="1292" width="88" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1301" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STOP VỚI DRAIN</text>
+<rect x="680" y="1276" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1285" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">WAIT_ROWS RỒI</text>
+<rect x="676" y="1260" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="722" y="1269" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">FINISH_RUN_JOB,</text>
+<!-- nodes -->
+<rect x="76" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="76" y="40" width="104" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/><text x="128" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Operator</text><text x="128" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">người vận hành</text>
+<rect x="208" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="208" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="260" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">React UI</text>
+<rect x="340" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="340" y="40" width="104" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="392" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">api.app</text><text x="392" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">FastAPI</text>
+<rect x="472" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="472" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="524" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">RunManager</text>
+<rect x="604" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="604" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="656" y="70" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Process</text><text x="656" y="85" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">smartflow run</text>
+<rect x="736" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="736" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="788" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">stream.flink</text>
+<rect x="868" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="868" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="920" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">sim.runner</text>
+<rect x="1000" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="1000" y="40" width="104" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="1052" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Kafka</text>
+<rect x="1132" y="40" width="104" height="64" rx="6" fill="#f5f5f5"/><rect x="1132" y="40" width="104" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="1184" y="76" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">LiveHub</text>
+<!-- extras -->
+<text x="40" y="171" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">01</text>
+<text x="40" y="207" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">02</text>
+<text x="40" y="231" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">03</text>
+<text x="40" y="347" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">04</text>
+<text x="40" y="371" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">05</text>
+<text x="40" y="519" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">06</text>
+<text x="40" y="555" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">07</text>
+<text x="40" y="607" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">08</text>
+<text x="40" y="643" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">09</text>
+<text x="40" y="695" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">10</text>
+<text x="40" y="811" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">11</text>
+<text x="40" y="863" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">12</text>
+<text x="40" y="887" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">13</text>
+<text x="40" y="987" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">14</text>
+<text x="40" y="1055" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">15</text>
+<text x="40" y="1155" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">16</text>
+<text x="40" y="1179" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">17</text>
+<text x="40" y="1247" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">18</text>
+<text x="40" y="1315" fill="#5a6580" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.06em">19</text>
+<!-- legend -->
+<line x1="40" y1="1372" x2="1240" y2="1372" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="1388" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CHÚ GIẢI</text><line x1="40" y1="1409" x2="68" y2="1409" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="76" y="1412" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Gọi (call)</text><line x1="156" y1="1409" x2="184" y2="1409" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow)"/><text x="192" y="1412" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Trả về (return)</text><line x1="300" y1="1409" x2="328" y2="1409" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/><text x="336" y="1412" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">HTTP / WebSocket</text><line x1="448" y1="1409" x2="476" y2="1409" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/><text x="484" y="1412" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Phản hồi chính (201)</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

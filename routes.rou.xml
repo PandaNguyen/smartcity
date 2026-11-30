@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-11-26 13:34:34.049851 by Eclipse SUMO randomTrips.py v1.28.0
+<configuration>
+    <net-file value="C:/Users/Lenovo/AppData/Local/Temp/claude/D--SmartCity/8e0f7edf-9446-46d5-b55e-323688f03c03/scratchpad/sumo_smoke/g.net.xml"/>
+    <output-trip-file value="C:/Users/Lenovo/AppData/Local/Temp/claude/D--SmartCity/8e0f7edf-9446-46d5-b55e-323688f03c03/scratchpad/sumo_smoke/t.trips.xml"/>
+    <seed value="1"/>
+    <end value="300.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-11-26T13:34:33.985604+07:00 by Eclipse SUMO duarouter 1.28.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="C:/Users/Lenovo/AppData/Local/Temp/claude/D&#45;&#45;SmartCity/8e0f7edf-9446-46d5-b55e-323688f03c03/scratchpad/sumo_smoke/g.net.xml"/>
+        <route-files value="C:/Users/Lenovo/AppData/Local/Temp/claude/D&#45;&#45;SmartCity/8e0f7edf-9446-46d5-b55e-323688f03c03/scratchpad/sumo_smoke/t.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <routing-threads value="4"/>
+    </processing>
+
+    <report>
+        <no-warnings value="true"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+</routes>

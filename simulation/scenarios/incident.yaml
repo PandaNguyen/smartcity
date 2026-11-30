@@ -1,0 +1,56 @@
+# Như rush_hour + đóng làn B1C1_0 từ 2400 s đến 3600 s (SPEC §4.5).
+scenario_id: incident
+network: grid3x3
+start_clock: "2026-01-05T06:30:00+07:00"
+duration_s: 7200
+warmup_s: 900
+step_length_s: 1.0
+vehicle_mix: {car: 0.45, motorcycle: 0.40, bus: 0.05, truck: 0.10}
+demand:
+  profile:            # multiplier theo sim_time
+    - {t: 0,    k: 0.6}
+    - {t: 1800, k: 1.0}
+    - {t: 3600, k: 1.4}
+    - {t: 5400, k: 1.0}
+    - {t: 7200, k: 0.7}
+  base_flows:         # veh/h tại k = 1.0; 12 lối vào x (đi thẳng 300 + 2 OD rẽ 100)
+    - {from_edge: "left0A0", to_edge: "C0right0", vph: 300}
+    - {from_edge: "left0A0", to_edge: "B2top1", vph: 100}
+    - {from_edge: "left0A0", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "left1A1", to_edge: "C1right1", vph: 300}
+    - {from_edge: "left1A1", to_edge: "B2top1", vph: 100}
+    - {from_edge: "left1A1", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "left2A2", to_edge: "C2right2", vph: 300}
+    - {from_edge: "left2A2", to_edge: "B2top1", vph: 100}
+    - {from_edge: "left2A2", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "right0C0", to_edge: "A0left0", vph: 300}
+    - {from_edge: "right0C0", to_edge: "B2top1", vph: 100}
+    - {from_edge: "right0C0", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "right1C1", to_edge: "A1left1", vph: 300}
+    - {from_edge: "right1C1", to_edge: "B2top1", vph: 100}
+    - {from_edge: "right1C1", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "right2C2", to_edge: "A2left2", vph: 300}
+    - {from_edge: "right2C2", to_edge: "B2top1", vph: 100}
+    - {from_edge: "right2C2", to_edge: "B0bottom1", vph: 100}
+    - {from_edge: "top0A2", to_edge: "A0bottom0", vph: 300}
+    - {from_edge: "top0A2", to_edge: "A1left1", vph: 100}
+    - {from_edge: "top0A2", to_edge: "C1right1", vph: 100}
+    - {from_edge: "top1B2", to_edge: "B0bottom1", vph: 300}
+    - {from_edge: "top1B2", to_edge: "A1left1", vph: 100}
+    - {from_edge: "top1B2", to_edge: "C1right1", vph: 100}
+    - {from_edge: "top2C2", to_edge: "C0bottom2", vph: 300}
+    - {from_edge: "top2C2", to_edge: "A1left1", vph: 100}
+    - {from_edge: "top2C2", to_edge: "C1right1", vph: 100}
+    - {from_edge: "bottom0A0", to_edge: "A2top0", vph: 300}
+    - {from_edge: "bottom0A0", to_edge: "A1left1", vph: 100}
+    - {from_edge: "bottom0A0", to_edge: "C1right1", vph: 100}
+    - {from_edge: "bottom1B0", to_edge: "B2top1", vph: 300}
+    - {from_edge: "bottom1B0", to_edge: "A1left1", vph: 100}
+    - {from_edge: "bottom1B0", to_edge: "C1right1", vph: 100}
+    - {from_edge: "bottom2C0", to_edge: "C2top2", vph: 300}
+    - {from_edge: "bottom2C0", to_edge: "A1left1", vph: 100}
+    - {from_edge: "bottom2C0", to_edge: "C1right1", vph: 100}
+incidents:
+  - {lane: "B1C1_0", start_s: 2400, end_s: 3600, action: close}   # setDisallowed all
+vms: []
+seeds: [1, 2, 3, 4, 5]

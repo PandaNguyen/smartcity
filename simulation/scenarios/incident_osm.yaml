@@ -1,0 +1,140 @@
+# ADR-011: như rush_hour_osm + đóng làn 1565684314_0 (Phố Trịnh Hoài Đức) 2400–3600 s.
+# Sinh bởi simulation/tools/gen_osm_scenario.py (ADR-006/011): 13 edge nguồn,
+# 14 edge đích, 150 veh/h/làn tại k = 1, số làn nguồn ≤ 2, profile rush (như rush_hour grid).
+scenario_id: incident_osm
+network: osm_badinh
+start_clock: "2026-01-05T06:30:00+07:00"
+duration_s: 7200
+warmup_s: 900
+step_length_s: 1.0
+vehicle_mix: {car: 0.45, motorcycle: 0.40, bus: 0.05, truck: 0.10}
+demand:
+  profile:
+    - {t: 0, k: 0.6}
+    - {t: 1800, k: 1}
+    - {t: 3600, k: 1.4}
+    - {t: 5400, k: 1}
+    - {t: 7200, k: 0.7}
+  base_flows:
+    - {from_edge: "-1258541042#3", to_edge: "1204906467#0", vph: 14.3}
+    - {from_edge: "-1258541042#3", to_edge: "1484026048", vph: 21.4}
+    - {from_edge: "-1258541042#3", to_edge: "1571034517#1", vph: 14.3}
+    - {from_edge: "-1258541042#3", to_edge: "1572101926", vph: 21.4}
+    - {from_edge: "-1258541042#3", to_edge: "599094566#0", vph: 7.1}
+    - {from_edge: "-1258541042#3", to_edge: "706486126#0", vph: 7.1}
+    - {from_edge: "-1258541042#3", to_edge: "707349216#0", vph: 7.1}
+    - {from_edge: "-1258541042#3", to_edge: "708514873", vph: 21.4}
+    - {from_edge: "-1258541042#3", to_edge: "711497990", vph: 14.3}
+    - {from_edge: "-1258541042#3", to_edge: "967878666#0", vph: 21.4}
+    - {from_edge: "-1564344698", to_edge: "1204906467#0", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "1571034517#1", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "1572101926", vph: 47.4}
+    - {from_edge: "-1564344698", to_edge: "1572149136#2", vph: 15.8}
+    - {from_edge: "-1564344698", to_edge: "599094566#0", vph: 15.8}
+    - {from_edge: "-1564344698", to_edge: "706486126#0", vph: 15.8}
+    - {from_edge: "-1564344698", to_edge: "707349216#0", vph: 15.8}
+    - {from_edge: "-1564344698", to_edge: "708514873", vph: 47.4}
+    - {from_edge: "-1564344698", to_edge: "711497990", vph: 31.6}
+    - {from_edge: "-1564344698", to_edge: "967878666#0", vph: 47.4}
+    - {from_edge: "-599094566#2", to_edge: "1204906467#0", vph: 14.3}
+    - {from_edge: "-599094566#2", to_edge: "1484026048", vph: 21.4}
+    - {from_edge: "-599094566#2", to_edge: "1571034517#1", vph: 14.3}
+    - {from_edge: "-599094566#2", to_edge: "1572101926", vph: 21.4}
+    - {from_edge: "-599094566#2", to_edge: "1572149136#2", vph: 7.1}
+    - {from_edge: "-599094566#2", to_edge: "706486126#0", vph: 7.1}
+    - {from_edge: "-599094566#2", to_edge: "707349216#0", vph: 7.1}
+    - {from_edge: "-599094566#2", to_edge: "708514873", vph: 21.4}
+    - {from_edge: "-599094566#2", to_edge: "711497990", vph: 14.3}
+    - {from_edge: "-599094566#2", to_edge: "967878666#0", vph: 21.4}
+    - {from_edge: "-706486126#19", to_edge: "1204906467#0", vph: 14.3}
+    - {from_edge: "-706486126#19", to_edge: "1484026048", vph: 21.4}
+    - {from_edge: "-706486126#19", to_edge: "1571034517#1", vph: 14.3}
+    - {from_edge: "-706486126#19", to_edge: "1572101926", vph: 21.4}
+    - {from_edge: "-706486126#19", to_edge: "1572149136#2", vph: 7.1}
+    - {from_edge: "-706486126#19", to_edge: "599094566#0", vph: 7.1}
+    - {from_edge: "-706486126#19", to_edge: "707349216#0", vph: 7.1}
+    - {from_edge: "-706486126#19", to_edge: "708514873", vph: 21.4}
+    - {from_edge: "-706486126#19", to_edge: "711497990", vph: 14.3}
+    - {from_edge: "-706486126#19", to_edge: "967878666#0", vph: 21.4}
+    - {from_edge: "1203849313", to_edge: "-9964440", vph: 13}
+    - {from_edge: "1203849313", to_edge: "1204906467#0", vph: 26.1}
+    - {from_edge: "1203849313", to_edge: "1484026048", vph: 39.1}
+    - {from_edge: "1203849313", to_edge: "1571034517#1", vph: 26.1}
+    - {from_edge: "1203849313", to_edge: "1572101926", vph: 39.1}
+    - {from_edge: "1203849313", to_edge: "1572149136#2", vph: 13}
+    - {from_edge: "1203849313", to_edge: "599094566#0", vph: 13}
+    - {from_edge: "1203849313", to_edge: "706486126#0", vph: 13}
+    - {from_edge: "1203849313", to_edge: "707349216#0", vph: 13}
+    - {from_edge: "1203849313", to_edge: "708514873", vph: 39.1}
+    - {from_edge: "1203849313", to_edge: "711497990", vph: 26.1}
+    - {from_edge: "1203849313", to_edge: "967878666#0", vph: 39.1}
+    - {from_edge: "1571034508#0", to_edge: "1204906467#0", vph: 27.3}
+    - {from_edge: "1571034508#0", to_edge: "1484026048", vph: 40.9}
+    - {from_edge: "1571034508#0", to_edge: "1571034517#1", vph: 27.3}
+    - {from_edge: "1571034508#0", to_edge: "1572101926", vph: 40.9}
+    - {from_edge: "1571034508#0", to_edge: "1572149136#2", vph: 13.6}
+    - {from_edge: "1571034508#0", to_edge: "599094566#0", vph: 13.6}
+    - {from_edge: "1571034508#0", to_edge: "706486126#0", vph: 13.6}
+    - {from_edge: "1571034508#0", to_edge: "707349216#0", vph: 13.6}
+    - {from_edge: "1571034508#0", to_edge: "708514873", vph: 40.9}
+    - {from_edge: "1571034508#0", to_edge: "711497990", vph: 27.3}
+    - {from_edge: "1571034508#0", to_edge: "967878666#0", vph: 40.9}
+    - {from_edge: "704479486#0", to_edge: "1204906467#0", vph: 27.3}
+    - {from_edge: "704479486#0", to_edge: "1484026048", vph: 40.9}
+    - {from_edge: "704479486#0", to_edge: "1571034517#1", vph: 27.3}
+    - {from_edge: "704479486#0", to_edge: "1572101926", vph: 40.9}
+    - {from_edge: "704479486#0", to_edge: "1572149136#2", vph: 13.6}
+    - {from_edge: "704479486#0", to_edge: "599094566#0", vph: 13.6}
+    - {from_edge: "704479486#0", to_edge: "706486126#0", vph: 13.6}
+    - {from_edge: "704479486#0", to_edge: "707349216#0", vph: 13.6}
+    - {from_edge: "704479486#0", to_edge: "708514873", vph: 40.9}
+    - {from_edge: "704479486#0", to_edge: "711497990", vph: 27.3}
+    - {from_edge: "704479486#0", to_edge: "967878666#0", vph: 40.9}
+    - {from_edge: "711708477#0", to_edge: "1204906467#0", vph: 27.3}
+    - {from_edge: "711708477#0", to_edge: "1484026048", vph: 40.9}
+    - {from_edge: "711708477#0", to_edge: "1571034517#1", vph: 27.3}
+    - {from_edge: "711708477#0", to_edge: "1572101926", vph: 40.9}
+    - {from_edge: "711708477#0", to_edge: "1572149136#2", vph: 13.6}
+    - {from_edge: "711708477#0", to_edge: "599094566#0", vph: 13.6}
+    - {from_edge: "711708477#0", to_edge: "706486126#0", vph: 13.6}
+    - {from_edge: "711708477#0", to_edge: "707349216#0", vph: 13.6}
+    - {from_edge: "711708477#0", to_edge: "708514873", vph: 40.9}
+    - {from_edge: "711708477#0", to_edge: "711497990", vph: 27.3}
+    - {from_edge: "711708477#0", to_edge: "967878666#0", vph: 40.9}
+    - {from_edge: "954812793#0", to_edge: "1204906467#0", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "1484026048", vph: 40.9}
+    - {from_edge: "954812793#0", to_edge: "1571034517#1", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "1572101926", vph: 40.9}
+    - {from_edge: "954812793#0", to_edge: "1572149136#2", vph: 13.6}
+    - {from_edge: "954812793#0", to_edge: "599094566#0", vph: 13.6}
+    - {from_edge: "954812793#0", to_edge: "706486126#0", vph: 13.6}
+    - {from_edge: "954812793#0", to_edge: "707349216#0", vph: 13.6}
+    - {from_edge: "954812793#0", to_edge: "708514873", vph: 40.9}
+    - {from_edge: "954812793#0", to_edge: "711497990", vph: 27.3}
+    - {from_edge: "954812793#0", to_edge: "967878666#0", vph: 40.9}
+    - {from_edge: "967878665#0", to_edge: "1204906467#0", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "1484026048", vph: 40.9}
+    - {from_edge: "967878665#0", to_edge: "1571034517#1", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "1572101926", vph: 40.9}
+    - {from_edge: "967878665#0", to_edge: "1572149136#2", vph: 13.6}
+    - {from_edge: "967878665#0", to_edge: "599094566#0", vph: 13.6}
+    - {from_edge: "967878665#0", to_edge: "706486126#0", vph: 13.6}
+    - {from_edge: "967878665#0", to_edge: "707349216#0", vph: 13.6}
+    - {from_edge: "967878665#0", to_edge: "708514873", vph: 40.9}
+    - {from_edge: "967878665#0", to_edge: "711497990", vph: 27.3}
+    - {from_edge: "967878665#0", to_edge: "967878666#0", vph: 40.9}
+    - {from_edge: "9964440", to_edge: "1204906467#0", vph: 13.6}
+    - {from_edge: "9964440", to_edge: "1484026048", vph: 20.5}
+    - {from_edge: "9964440", to_edge: "1571034517#1", vph: 13.6}
+    - {from_edge: "9964440", to_edge: "1572101926", vph: 20.5}
+    - {from_edge: "9964440", to_edge: "1572149136#2", vph: 6.8}
+    - {from_edge: "9964440", to_edge: "599094566#0", vph: 6.8}
+    - {from_edge: "9964440", to_edge: "706486126#0", vph: 6.8}
+    - {from_edge: "9964440", to_edge: "707349216#0", vph: 6.8}
+    - {from_edge: "9964440", to_edge: "708514873", vph: 20.5}
+    - {from_edge: "9964440", to_edge: "711497990", vph: 13.6}
+    - {from_edge: "9964440", to_edge: "967878666#0", vph: 20.5}
+incidents:
+  - {lane: "1565684314_0", start_s: 2400, end_s: 3600, action: close}   # setDisallowed all
+vms: []
+seeds: [1, 2, 3, 4, 5]

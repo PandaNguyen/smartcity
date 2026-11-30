@@ -1,0 +1,14 @@
+# Grid 3x3, 9 nút có đèn, 2 làn/hướng (SPEC §4.1, ADR-005).
+name: grid3x3
+generator: netgenerate
+args:
+  - --grid
+  - --grid.number=3
+  - --grid.length=200
+  - --grid.attach-length=200   # nhánh ra biên để 4 nút góc cũng có 4 nhánh → 9 TLS
+  - --default.lanenumber=2
+  - --default.speed=13.89
+  - --tls.guess
+  - --no-turnarounds
+# Projection giả: tâm network đặt tại điểm này (tmerc), chỉ để vẽ map.
+geo_anchor: {lat: 21.0285, lon: 105.8542}

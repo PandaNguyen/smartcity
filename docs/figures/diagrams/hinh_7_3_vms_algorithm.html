@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuật toán VMS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', 'Noto Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1280px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Lưu đồ · vms</p>
+    <h1>Hình 7.3 – Lưu đồ thuật toán VMS</h1>
+    <div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="hinh_7_3_vms_algorithm-title hinh_7_3_vms_algorithm-desc">
+<title id="hinh_7_3_vms_algorithm-title">Thuật toán VMS</title>
+<desc id="hinh_7_3_vms_algorithm-desc">Mỗi cửa sổ 10 s, VmsManager kích hoạt hoặc tắt VMS theo mức HIGH của intersection downstream, đặt effort cho edge và publish sự kiện; mỗi step, xe mới vào edge VMS được reroute theo compliance_p, trừ khi route không đổi hoặc vượt max_reroute_per_min.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker><marker id="arrow-open" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polyline points="0 0, 8 3, 0 6" fill="none" stroke="#4f5d75" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<!-- zones -->
+<rect x="48" y="40" width="688" height="552" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="60" y="44" width="152" height="12" rx="2" fill="#f5f5f5"/><text x="64" y="53" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MỖI CỬA SỔ 10 S · ON_WINDOW</text>
+<rect x="752" y="40" width="472" height="592" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><rect x="764" y="44" width="148" height="12" rx="2" fill="#f5f5f5"/><text x="768" y="53" fill="#5a6580" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">MỖI STEP · VMSMANAGER.STEP</text>
+<!-- frames -->
+<!-- arrows -->
+<path d="M 176,120 V 144" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 176,192 V 216" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 176,272 V 292" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 280,336 H 320" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 176,380 V 412" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 280,456 H 320" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 176,500 V 524" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 544,336 H 568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 544,456 H 568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 520,364 V 380 Q 520,388 528,388 H 600 Q 608,388 608,396 V 428" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 456,432 V 420 Q 456,412 464,412 H 600 a 8,8 0 0,1 16,0 H 672 Q 680,412 680,404 V 364" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 644,308 V 104 Q 644,96 652,96 H 776" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,120 V 140" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,204 V 224" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 968,260 H 1032" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,296 V 316" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,364 V 384" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 968,420 H 1032" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,456 V 476" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 992,512 H 1032" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 880,548 V 568" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<!-- labels -->
+<rect x="290" y="316" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="300" y="325" fill="#bf4520" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓ</text>
+<rect x="184" y="388" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="188" y="397" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">KHÔNG</text>
+<rect x="290" y="436" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="300" y="445" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓ</text>
+<rect x="184" y="504" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="188" y="513" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">KHÔNG</text>
+<rect x="982" y="240" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="1000" y="249" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KHÔNG</text>
+<rect x="888" y="300" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="892" y="309" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">CÓ</text>
+<rect x="982" y="400" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="1000" y="409" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">KHÔNG</text>
+<rect x="888" y="460" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="892" y="469" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">CÓ</text>
+<rect x="1002" y="492" width="20" height="12" rx="2" fill="#f5f5f5"/><text x="1012" y="501" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CÓ</text>
+<rect x="888" y="552" width="36" height="12" rx="2" fill="#f5f5f5"/><text x="892" y="561" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.08em">KHÔNG</text>
+<!-- nodes -->
+<rect x="64" y="72" width="224" height="48" rx="20" fill="#f5f5f5"/><rect x="64" y="72" width="224" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="176" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">WindowAggregator</text><text x="176" y="109" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">đóng cửa sổ 10 s</text>
+<rect x="64" y="144" width="224" height="48" rx="6" fill="#f5f5f5"/><rect x="64" y="144" width="224" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="176" y="166" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VmsManager.on_window</text><text x="176" y="181" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">(t, rows, obs)</text>
+<rect x="64" y="216" width="224" height="56" rx="6" fill="#f5f5f5"/><rect x="64" y="216" width="224" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="176" y="236" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">_effective_levels</text><text x="176" y="251" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">trigger current /</text><text x="176" y="263" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">predicted / either</text>
+<polygon points="176,292 280,336 176,380 72,336" fill="#f5f5f5"/><polygon points="176,292 280,336 176,380 72,336" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="176" y="333" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">có intersection</text><text x="176" y="347" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">downstream HIGH?</text>
+<rect x="320" y="308" width="224" height="56" rx="6" fill="#f5f5f5"/><rect x="320" y="308" width="224" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="432" y="334" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">active_until = t + hold_s</text><text x="432" y="349" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">chưa active → emit activate</text>
+<polygon points="176,412 280,456 176,500 72,456" fill="#f5f5f5"/><polygon points="176,412 280,456 176,500 72,456" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="176" y="453" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">đang active và</text><text x="176" y="467" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">t ≥ active_until?</text>
+<rect x="320" y="432" width="224" height="48" rx="6" fill="#f5f5f5"/><rect x="320" y="432" width="224" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="432" y="460" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">emit deactivate</text>
+<rect x="64" y="524" width="224" height="48" rx="20" fill="#f5f5f5"/><rect x="64" y="524" width="224" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="176" y="552" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">giữ nguyên</text>
+<rect x="568" y="308" width="152" height="56" rx="6" fill="#f5f5f5"/><rect x="568" y="308" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="644" y="328" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">_set_efforts</text><text x="644" y="343" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">cost = α·T + β·Q + γ·C</text><text x="644" y="355" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ edge.setEffort</text>
+<rect x="568" y="428" width="152" height="56" rx="6" fill="#f5f5f5"/><rect x="568" y="428" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="644" y="448" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">publisher.vms</text><text x="644" y="463" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sim.vms.advisories</text><text x="644" y="475" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">vms_events.parquet / DB</text>
+<rect x="776" y="72" width="208" height="48" rx="20" fill="#f5f5f5"/><rect x="776" y="72" width="208" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="94" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">VmsManager.step</text><text x="880" y="109" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">mỗi step</text>
+<rect x="776" y="140" width="208" height="64" rx="6" fill="#f5f5f5"/><rect x="776" y="140" width="208" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="164" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Xe mới vào edge VMS</text><text x="880" y="179" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">edge đang active, route</text><text x="880" y="191" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">còn lại qua edge bị ảnh hưởng</text>
+<polygon points="880,224 968,260 880,296 792,260" fill="#f5f5f5"/><polygon points="880,224 968,260 880,296 792,260" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="257" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">random() &lt;</text><text x="880" y="271" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">compliance_p ?</text>
+<rect x="1032" y="236" width="176" height="48" rx="20" fill="#f5f5f5"/><rect x="1032" y="236" width="176" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="1120" y="264" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">declined</text>
+<rect x="776" y="316" width="208" height="48" rx="6" fill="#f5f5f5"/><rect x="776" y="316" width="208" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="344" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">rerouteEffort</text>
+<polygon points="880,384 968,420 880,456 792,420" fill="#f5f5f5"/><polygon points="880,384 968,420 880,456 792,420" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="417" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">route mới khác</text><text x="880" y="431" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">route cũ?</text>
+<rect x="1032" y="396" width="176" height="48" rx="20" fill="#f5f5f5"/><rect x="1032" y="396" width="176" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="1120" y="424" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">unchanged</text>
+<polygon points="880,476 992,512 880,548 768,512" fill="#f5f5f5"/><polygon points="880,476 992,512 880,548 768,512" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="502" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">route mới đã nhận ≥</text><text x="880" y="516" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">max_reroute_per_min</text><text x="880" y="530" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">xe trong 60 s?</text>
+<rect x="1032" y="484" width="176" height="56" rx="20" fill="#f5f5f5"/><rect x="1032" y="484" width="176" height="56" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="1120" y="510" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">setRoute về route cũ</text><text x="1120" y="525" fill="#4f5d75" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">→ guard_rejected</text>
+<rect x="776" y="568" width="208" height="48" rx="20" fill="#f5f5f5"/><rect x="776" y="568" width="208" height="48" rx="20" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="880" y="596" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">rerouted</text>
+<!-- extras -->
+<!-- legend -->
+<line x1="40" y1="660" x2="1240" y2="660" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/><text x="40" y="676" fill="#4f5d75" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">CHÚ GIẢI</text><rect x="40" y="692" width="20" height="10" rx="5" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="66" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Bắt đầu / kết quả</text><rect x="184" y="692" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="204" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Bước xử lý</text><g transform="translate(284,692)"><polygon points="7 0, 14 5, 7 10, 0 5" fill="#ffffff" stroke="#2d3142" stroke-width="1"/></g><text x="304" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Quyết định</text><rect x="384" y="692" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/><text x="404" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Điều kiện kích hoạt VMS</text><line x1="552" y1="697" x2="580" y2="697" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/><text x="588" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Luồng</text><line x1="644" y1="697" x2="672" y2="697" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/><text x="680" y="700" fill="#4f5d75" font-size="8.5" font-family="'Geist', system-ui, sans-serif">Nhánh kích hoạt</text>
+</svg>
+    </div>
+  </div>
+</body>
+</html>

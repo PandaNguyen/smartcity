@@ -1,0 +1,11 @@
+built_at: 2026-11-26T07:28:03.079018+00:00
+sumo: Eclipse SUMO sumo 1.28.0
+input_hash: 2ff7ca3ef308dd4291ad5c88f598120b1ef0b432fa47931ad946c0fb03db3c41
+command: D:\SmartCity\.venv\Lib\site-packages\sumo\bin\netgenerate.exe --grid --grid.number=3 --grid.length=200 --grid.attach-length=200 --default.lanenumber=2 --default.speed=13.89 --tls.guess --no-turnarounds --output-file grid3x3.net.xml
+inputs: []
+source: None
+fake_projection: {'lat': 21.0285, 'lon': 105.8542}
+tls: 9
+detectors: 216
+generator_output_lines: 1
+  Success.

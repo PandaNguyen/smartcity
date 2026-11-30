@@ -1,0 +1,79 @@
+# Giá trị mặc định cho mọi scenario; scenario YAML ghi đè từng key (deep merge).
+# Mọi ngưỡng nằm ở đây, không hard-code trong code (SPEC §14).
+
+start_clock: "2026-01-05T06:30:00+07:00"
+duration_s: 7200
+warmup_s: 900
+step_length_s: 1.0
+vehicle_mix: {car: 0.45, motorcycle: 0.40, bus: 0.05, truck: 0.10}   # ADR-003
+
+demand:
+  interval_s: 300           # độ dài mỗi interval khi rời rạc hóa profile
+
+control:
+  decision_interval_s: 5
+  timing:                   # PhaseManager (SPEC §6.2)
+    yellow_s: 3
+    all_red_s: 2
+    min_green_s: 10
+    max_green_s: 60
+    max_red_s: 120
+
+observation:
+  obs_interval_s: 1
+  edge_obs_interval_s: 5    # edge-level (speed, density) cho map, chỉ khi publish
+  vehicle_length_m: 7.5     # storage_capacity_veh = Σ lane_length / vehicle_length_m
+  vehicle_sample_max: 500   # ADR-012 / §12 Phase 4: mẫu xe ≤ 500 cho mô phỏng 3D (chỉ khi publish)
+  congestion_thresholds:    # queue / capacity
+    medium: 0.3
+    high: 0.7
+
+webster:                    # ADR-005
+  saturation_flow_pcu_per_lane_h: 1800
+  pcu: {car: 1.0, motorcycle: 0.3, bus: 2.0, truck: 2.0}
+  lost_time_per_phase_s: 5
+  cycle_min_s: 40
+  cycle_max_s: 150
+  max_flow_ratio: 0.9
+
+evaluation:                 # SPEC §13
+  max_teleport_ratio: 0.01  # teleports / xe inserted > 1% → run invalid
+  baseline_controller: webster
+  bootstrap_resamples: 10000
+  ci_level: 0.95
+  bootstrap_seed: 0
+
+sumo:
+  backend: libsumo
+  time_to_teleport_s: 300
+  lateral_resolution_m: null   # ADR-003: sublane tắt
+  ignore_route_errors: true    # ADR-009: xe có route qua lượt rẽ bị incident cắt → chờ rồi teleport
+
+prediction:                 # SPEC §7, ADR-009
+  agg_window_s: 10          # feature trên cửa sổ TUMBLE 10 s, cùng định nghĩa job Flink
+  horizons_s: [300, 600, 900]
+  default_horizon_s: 300
+  lags_s: [0, 60, 120, 300]
+  rolling_s: [60, 300]
+  # ADR-011: 1 model chung cho grid3x3 + osm_badinh; mỗi network 1 scenario hold-out.
+  train_scenarios: [normal, rush_hour, normal_osm, rush_hour_osm]
+  holdout_scenarios: [incident, incident_osm]
+  cv_folds: 5               # GroupKFold theo seed
+  model: latest             # thư mục trong data/models/congestion/ hoặc "latest"
+  xgboost:                  # [Unverified] giá trị phổ biến, không tinh chỉnh theo hold-out
+    n_estimators: 400
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    seed: 0
+
+vms_policy:                 # SPEC §8, ADR-009
+  # predicted: dùng dự báo (hiện tại khi chưa có); current: chỉ hiện tại;
+  # either (ADR-013, mặc định): mức nặng hơn giữa dự báo và hiện tại.
+  trigger: either
+  compliance_p: 0.0         # ghi đè bằng `smartflow eval --vms-p`
+  max_reroute_per_min: 10   # capacity guard cho mỗi route thay thế
+  cost: {alpha: 1.0, beta_s: 60.0, gamma_s: 120.0}   # [Unverified] chưa hiệu chỉnh
+  level_weight: {LOW: 0.0, MEDIUM: 0.5, HIGH: 1.0}  # C_e theo congestion_level
+  hold_s: 30                # giữ VMS active thêm hold_s sau lần cuối thấy HIGH

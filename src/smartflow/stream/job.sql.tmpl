@@ -1,0 +1,187 @@
+-- SmartFlow stream job (SPEC §10, ADR-001, ADR-008). SINH TỰ ĐỘNG — không sửa tay.
+-- Template: src/smartflow/stream/job.sql.tmpl. Ngưỡng congestion lấy từ simulation/config/defaults.yaml.
+-- Mỗi run một job (ADR-008): lọc run_id = '${run_id}', đọc Kafka từ timestamp ${startup_ms} ms.
+
+SET 'pipeline.name' = '${pipeline_name}';
+SET 'table.local-time-zone' = 'UTC';
+SET 'execution.checkpointing.interval' = '10s';
+-- Không dùng idle-timeout: publisher gửi heartbeat tới mọi partition (ADR-008).
+SET 'parallelism.default' = '${parallelism}';
+
+-- ---------------------------------------------------------------- sources
+CREATE TABLE traffic_raw (
+  event_type STRING,
+  run_id STRING,
+  scenario_id STRING,
+  controller STRING,
+  seed INT,
+  sim_time DOUBLE,
+  event_time TIMESTAMP_LTZ(3),
+  produced_at TIMESTAMP_LTZ(3),
+  payload ROW<
+    intersection_id STRING, tls_id STRING, approach STRING,
+    vehicle_count INT, queue_veh INT, halting INT, mean_speed DOUBLE, occupancy DOUBLE,
+    waiting_time_s DOUBLE, throughput INT, storage_capacity_veh INT>,
+  WATERMARK FOR event_time AS event_time - INTERVAL '${watermark_s}' SECOND
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'sim.traffic.raw',
+  'properties.bootstrap.servers' = '${kafka}',
+  'properties.group.id' = '${group_id}',
+  'scan.startup.mode' = 'timestamp',
+  'scan.startup.timestamp-millis' = '${startup_ms}',
+  'format' = 'json',
+  'json.timestamp-format.standard' = 'ISO-8601',
+  'json.fail-on-missing-field' = 'false',
+  'json.ignore-parse-errors' = 'false'
+);
+
+CREATE TABLE signal_raw (
+  event_type STRING,
+  run_id STRING,
+  sim_time DOUBLE,
+  event_time TIMESTAMP_LTZ(3),
+  payload ROW<tls_id STRING, kind STRING, from_phase INT, to_phase INT, reason STRING>
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'sim.signal.events',
+  'properties.bootstrap.servers' = '${kafka}',
+  'properties.group.id' = '${group_id}',
+  'scan.startup.mode' = 'timestamp',
+  'scan.startup.timestamp-millis' = '${startup_ms}',
+  'format' = 'json',
+  'json.timestamp-format.standard' = 'ISO-8601'
+);
+
+-- ---------------------------------------------------------------- sinks (JDBC upsert = ON CONFLICT DO UPDATE)
+CREATE TABLE traffic_obs_sink (
+  event_time TIMESTAMP(3), run_id STRING, intersection_id STRING, approach STRING, sim_time DOUBLE,
+  vehicle_count INT, queue_veh INT, halting INT, mean_speed DOUBLE, occupancy DOUBLE,
+  waiting_time_s DOUBLE, throughput INT, produced_at TIMESTAMP(3),
+  PRIMARY KEY (run_id, intersection_id, approach, event_time) NOT ENFORCED
+) WITH (
+  'connector' = 'jdbc', 'url' = '${jdbc_url}', 'table-name' = 'traffic_obs',
+  'username' = '${db_user}', 'password' = '${db_password}',
+  'sink.buffer-flush.max-rows' = '5000', 'sink.buffer-flush.interval' = '1s', 'sink.max-retries' = '3'
+);
+
+CREATE TABLE traffic_agg_sink (
+  window_start TIMESTAMP(3), window_s INT, run_id STRING, intersection_id STRING,
+  vehicle_count_avg DOUBLE, queue_avg DOUBLE, queue_max INT, speed_avg DOUBLE,
+  throughput_sum INT, waiting_time_avg DOUBLE, congestion_level STRING,
+  PRIMARY KEY (run_id, intersection_id, window_s, window_start) NOT ENFORCED
+) WITH (
+  'connector' = 'jdbc', 'url' = '${jdbc_url}', 'table-name' = 'traffic_agg',
+  'username' = '${db_user}', 'password' = '${db_password}',
+  'sink.buffer-flush.max-rows' = '2000', 'sink.buffer-flush.interval' = '1s', 'sink.max-retries' = '3'
+);
+
+CREATE TABLE signal_events_sink (
+  event_time TIMESTAMP(3), run_id STRING, tls_id STRING, kind STRING, sim_time DOUBLE,
+  from_phase INT, to_phase INT, reason STRING,
+  PRIMARY KEY (run_id, tls_id, event_time, kind) NOT ENFORCED
+) WITH (
+  'connector' = 'jdbc', 'url' = '${jdbc_url}', 'table-name' = 'signal_events',
+  'username' = '${db_user}', 'password' = '${db_password}',
+  'sink.buffer-flush.max-rows' = '1000', 'sink.buffer-flush.interval' = '1s', 'sink.max-retries' = '3'
+);
+
+CREATE TABLE traffic_agg_kafka (
+  msg_key STRING,
+  event_id STRING, event_type STRING, schema_version INT,
+  run_id STRING, scenario_id STRING, controller STRING, seed INT,
+  sim_time DOUBLE, event_time TIMESTAMP_LTZ(3), produced_at TIMESTAMP_LTZ(3),
+  payload ROW<
+    intersection_id STRING, window_s INT, window_start TIMESTAMP_LTZ(3),
+    vehicle_count_avg DOUBLE, queue_avg DOUBLE, queue_max INT, speed_avg DOUBLE,
+    throughput_sum INT, waiting_time_avg DOUBLE, storage_capacity_veh INT, congestion_level STRING>
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'analytics.traffic.agg',
+  'properties.bootstrap.servers' = '${kafka}',
+  'key.format' = 'raw',
+  'key.fields' = 'msg_key',
+  'value.format' = 'json',
+  'value.fields-include' = 'EXCEPT_KEY',
+  'value.json.timestamp-format.standard' = 'ISO-8601'
+);
+
+-- ---------------------------------------------------------------- views
+CREATE TEMPORARY VIEW traffic_flat AS
+SELECT run_id, scenario_id, controller, seed, sim_time, event_time, produced_at,
+       payload.intersection_id AS intersection_id, payload.approach AS approach,
+       payload.vehicle_count AS vehicle_count, payload.queue_veh AS queue_veh,
+       payload.halting AS halting, payload.mean_speed AS mean_speed,
+       payload.occupancy AS occupancy, payload.waiting_time_s AS waiting_time_s,
+       payload.throughput AS throughput, payload.storage_capacity_veh AS capacity
+FROM traffic_raw
+WHERE run_id = '${run_id}' AND event_type = 'traffic_obs';
+
+-- Gộp approach → intersection cho mỗi giây (1 snapshot obs).
+CREATE TEMPORARY VIEW inter_1s AS
+SELECT run_id, scenario_id, controller, seed, intersection_id,
+       window_time AS rt,
+       SUM(vehicle_count) AS vc, SUM(queue_veh) AS q, AVG(mean_speed) AS spd,
+       SUM(throughput) AS thr, SUM(waiting_time_s) AS wt, MAX(capacity) AS cap, MAX(sim_time) AS sim_time
+FROM TABLE(TUMBLE(TABLE traffic_flat, DESCRIPTOR(event_time), INTERVAL '1' SECOND))
+GROUP BY run_id, scenario_id, controller, seed, intersection_id, window_start, window_end, window_time;
+
+CREATE TEMPORARY VIEW agg_all AS
+SELECT * FROM (
+  SELECT run_id, scenario_id, controller, seed, intersection_id, window_start, window_end, 10 AS window_s,
+         AVG(CAST(vc AS DOUBLE)) AS vehicle_count_avg, AVG(CAST(q AS DOUBLE)) AS queue_avg, MAX(q) AS queue_max,
+         AVG(spd) AS speed_avg, SUM(thr) AS throughput_sum, AVG(wt) AS waiting_time_avg,
+         MAX(cap) AS cap, MAX(sim_time) AS sim_time
+  FROM TABLE(TUMBLE(TABLE inter_1s, DESCRIPTOR(rt), INTERVAL '10' SECOND))
+  GROUP BY run_id, scenario_id, controller, seed, intersection_id, window_start, window_end
+  UNION ALL
+  SELECT run_id, scenario_id, controller, seed, intersection_id, window_start, window_end, 60 AS window_s,
+         AVG(CAST(vc AS DOUBLE)), AVG(CAST(q AS DOUBLE)), MAX(q),
+         AVG(spd), SUM(thr), AVG(wt), MAX(cap), MAX(sim_time)
+  FROM TABLE(HOP(TABLE inter_1s, DESCRIPTOR(rt), INTERVAL '10' SECOND, INTERVAL '60' SECOND))
+  GROUP BY run_id, scenario_id, controller, seed, intersection_id, window_start, window_end
+  UNION ALL
+  SELECT run_id, scenario_id, controller, seed, intersection_id, window_start, window_end, 300 AS window_s,
+         AVG(CAST(vc AS DOUBLE)), AVG(CAST(q AS DOUBLE)), MAX(q),
+         AVG(spd), SUM(thr), AVG(wt), MAX(cap), MAX(sim_time)
+  FROM TABLE(TUMBLE(TABLE inter_1s, DESCRIPTOR(rt), INTERVAL '5' MINUTE))
+  GROUP BY run_id, scenario_id, controller, seed, intersection_id, window_start, window_end
+);
+
+CREATE TEMPORARY VIEW agg_levels AS
+SELECT *,
+       CASE WHEN cap > 0 AND queue_avg / cap >= ${congestion_high} THEN 'HIGH'
+            WHEN cap > 0 AND queue_avg / cap >= ${congestion_medium} THEN 'MEDIUM'
+            ELSE 'LOW' END AS congestion_level
+FROM agg_all;
+
+-- ---------------------------------------------------------------- job
+EXECUTE STATEMENT SET
+BEGIN
+
+INSERT INTO traffic_obs_sink
+SELECT CAST(event_time AS TIMESTAMP(3)), run_id, intersection_id, approach, sim_time,
+       vehicle_count, queue_veh, halting, mean_speed, occupancy, waiting_time_s, throughput,
+       CAST(produced_at AS TIMESTAMP(3))
+FROM traffic_flat;
+
+INSERT INTO signal_events_sink
+SELECT CAST(event_time AS TIMESTAMP(3)), run_id, payload.tls_id, payload.kind, sim_time,
+       payload.from_phase, payload.to_phase, payload.reason
+FROM signal_raw
+WHERE run_id = '${run_id}' AND event_type = 'signal_event';  -- tls_state (ADR-010) không vào bảng
+
+INSERT INTO traffic_agg_sink
+SELECT window_start, window_s, run_id, intersection_id, vehicle_count_avg, queue_avg, queue_max,
+       speed_avg, throughput_sum, waiting_time_avg, congestion_level
+FROM agg_levels;
+
+INSERT INTO traffic_agg_kafka
+SELECT intersection_id, CAST(UUID() AS STRING), 'traffic_agg', 1,
+       run_id, scenario_id, controller, seed, sim_time,
+       CAST(window_end AS TIMESTAMP_LTZ(3)), CURRENT_TIMESTAMP,
+       ROW(intersection_id, window_s, CAST(window_start AS TIMESTAMP_LTZ(3)), vehicle_count_avg, queue_avg,
+           queue_max, speed_avg, throughput_sum, waiting_time_avg, cap, congestion_level)
+FROM agg_levels;
+
+END;
